@@ -113,7 +113,7 @@ function showTimer() {
   document.querySelectorAll('#phases button').forEach(b => b.setAttribute('aria-pressed', b.dataset.phase === timer.phase));
   $('#status').textContent = ends ? `${timer.phase === 'work' ? 'Focusing' : 'On a break'} until ${ends}.`
     : h >= 5 && h < 12 ? 'Good morning.' : h >= 12 && h < 18 ? 'Good afternoon.' : 'Good evening.';
-  document.title = ends ? text + ' · chromeOS' : 'chromeOS';
+  document.title = ends ? text + ' · chromeOS' : 'ChromeOS';
   beat = setTimeout(showTimer, timer.end ? left % 1000 || 1000 : 60000);
 }
 $('#go').addEventListener('click', () => {
