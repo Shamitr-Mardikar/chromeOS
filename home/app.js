@@ -79,6 +79,23 @@ function tick() {
   setTimeout(tick, 60000 - Date.now() % 60000 + 20);
 }
 
+function address(text) {
+  if (/\s/.test(text)) return null;
+  if (/^https?:\/\//i.test(text)) return URL.canParse(text) ? text : null;
+  const local = /^(localhost|\d{1,3}(\.\d{1,3}){3})(:\d+)?([/?#]|$)/i.test(text);
+  const site = /^([a-z\d-]+\.)+[a-z]{2,}(:\d+)?([/?#]|$)/i.test(text);
+  return local ? 'http://' + text : site ? 'https://' + text : null;
+}
+$('#search').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('#query').value.trim();
+  if (!text) return;
+  const url = address(text);
+  if (url) location.href = url;
+  else if (globalThis.chrome?.search) chrome.search.query({ text, disposition: 'CURRENT_TAB' });
+  else location.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
+});
+
 $('#note').value = load('note', null) ?? load('tasks', []).filter(t => !t.done).map(t => '- ' + t.text).join('\n');
 $('#note').addEventListener('input', e => save('note', e.target.value));
 

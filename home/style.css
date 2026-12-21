@@ -9,7 +9,7 @@
 [hidden]{display:none!important}
 body{margin:0;height:100vh;overflow:hidden;color:var(--ink);background:#1f1f1f;-webkit-font-smoothing:antialiased}
 h1,h2,p,ul{margin:0;padding:0}
-button,textarea{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
@@ -32,6 +32,12 @@ a{color:inherit}
 
 main{position:relative;z-index:2;height:100vh;padding:46px 20px 18px 6vw;display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:40px}
 #hello{align-self:center;padding-bottom:5vh;text-shadow:0 2px 28px rgba(0,0,0,.4);animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+#search{position:relative;max-width:520px;margin-bottom:40px;text-shadow:none}
+#search svg{position:absolute;z-index:1;left:16px;top:14px;width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+#query{width:100%;height:46px;padding:0 18px 0 44px;border:0;border-radius:23px;font-size:16px;letter-spacing:-.01em;background:var(--glass);backdrop-filter:blur(40px) saturate(1.7);box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.25);caret-color:var(--accent);transition:box-shadow .15s}
+#query::placeholder{color:var(--ink);opacity:.62}
+#query:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.25)}
+#query:focus{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 8px 24px rgba(0,0,0,.25)}
 h1{font:600 clamp(52px,8.4vw,136px)/1 var(--font);letter-spacing:-.045em}
 #status{margin-top:18px;font-size:clamp(17px,1.5vw,23px);font-weight:500;letter-spacing:-.018em}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
@@ -79,6 +85,10 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.022em}
 @media (max-width:1180px){
   #apps{display:grid;grid-template-columns:repeat(3,92px)}
   #orb{opacity:.3}
+}
+@media (max-height:720px){
+  #search{margin-bottom:22px}
+  #apps{margin-top:28px;row-gap:16px}
 }
 @media (max-width:980px){
   body{height:auto;overflow:auto}
