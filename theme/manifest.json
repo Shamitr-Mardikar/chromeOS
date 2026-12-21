@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Shamitr OS Theme",
+  "version": "1.1",
+  "description": "Matte charcoal window frame to match the Shamitr OS home page.",
+  "theme": {
+    "colors": {
+      "frame": [
+        31,
+        31,
+        31
+      ],
+      "frame_inactive": [
+        40,
+        40,
+        40
+      ],
+      "frame_incognito": [
+        18,
+        18,
+        18
+      ],
+      "toolbar": [
+        60,
+        60,
+        60
+      ],
+      "tab_text": [
+        242,
+        242,
+        242
+      ],
+      "tab_background_text": [
+        195,
+        195,
+        195
+      ],
+      "bookmark_text": [
+        227,
+        227,
+        227
+      ],
+      "toolbar_button_icon": [
+        210,
+        210,
+        210
+      ],
+      "omnibox_background": [
+        40,
+        40,
+        40
+      ],
+      "omnibox_text": [
+        242,
+        242,
+        242
+      ],
+      "ntp_background": [
+        31,
+        31,
+        31
+      ],
+      "ntp_text": [
+        242,
+        242,
+        242
+      ]
+    }
+  }
+}
