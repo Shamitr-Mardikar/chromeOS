@@ -86,14 +86,90 @@ function address(text) {
   const site = /^([a-z\d-]+\.)+[a-z]{2,}(:\d+)?([/?#]|$)/i.test(text);
   return local ? 'http://' + text : site ? 'https://' + text : null;
 }
-$('#search').addEventListener('submit', e => {
-  e.preventDefault();
-  const text = $('#query').value.trim();
-  if (!text) return;
-  const url = address(text);
+function visit(text, link) {
+  const url = link || address(text);
   if (url) location.href = url;
   else if (globalThis.chrome?.search) chrome.search.query({ text, disposition: 'CURRENT_TAB' });
   else location.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
+}
+
+const box = $('#query'), menu = $('#suggest');
+const apps = [...document.querySelectorAll('#apps a')].map(a => ({ text: a.textContent.trim(), url: a.href }));
+let found = [], picked = -1, typed = '', wait, asking;
+function closeMenu() {
+  clearTimeout(wait); asking?.abort();
+  found = []; picked = -1;
+  menu.hidden = true; menu.replaceChildren();
+  box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant');
+}
+function pick(n) {
+  picked = n;
+  [...menu.children].forEach((li, i) => li.setAttribute('aria-selected', i === n));
+  if (n < 0) box.removeAttribute('aria-activedescendant');
+  else box.setAttribute('aria-activedescendant', 'suggest' + n);
+  box.value = n < 0 ? typed : found[n].text;
+}
+function showMenu(list) {
+  found = list; picked = -1;
+  box.removeAttribute('aria-activedescendant');
+  menu.replaceChildren(...list.map((item, i) => {
+    const li = document.createElement('li'), name = document.createElement('span');
+    const same = item.text.toLowerCase().startsWith(typed.toLowerCase()) ? typed.length : 0;
+    const rest = document.createElement('b');
+    rest.textContent = item.text.slice(same);
+    name.append(item.text.slice(0, same), rest);
+    li.id = 'suggest' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+    li.append(name);
+    if (item.url) {
+      const tag = document.createElement('small');
+      tag.textContent = 'Open'; li.append(tag);
+    }
+    li.addEventListener('click', () => { closeMenu(); box.value = item.text; visit(item.text, item.url); });
+    return li;
+  }));
+  menu.hidden = !list.length;
+  box.setAttribute('aria-expanded', String(!!list.length));
+}
+async function suggest() {
+  const text = typed, start = text.toLowerCase();
+  const pinned = apps.filter(a => a.text.toLowerCase().startsWith(start)).slice(0, 2);
+  asking = new AbortController();
+  let words = [];
+  try {
+    const r = await fetch('https://suggestqueries.google.com/complete/search?client=chrome&ie=utf-8&oe=utf-8&q=' + encodeURIComponent(text),
+      { credentials: 'omit', signal: asking.signal });
+    if (r.ok) words = (await r.json())[1];
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+  }
+  if (text !== typed || document.activeElement !== box) return;
+  const names = [start, ...pinned.map(a => a.text.toLowerCase())];
+  const queries = words.filter(w => !names.includes(w.toLowerCase())).map(w => ({ text: w }));
+  showMenu([...pinned, ...queries].slice(0, 6));
+}
+box.addEventListener('input', () => {
+  typed = box.value.trim();
+  clearTimeout(wait); asking?.abort();
+  if (!typed) return closeMenu();
+  wait = setTimeout(suggest, 120);
+});
+box.addEventListener('keydown', e => {
+  if (e.isComposing || !found.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const slots = found.length + 1;
+    pick((picked + 1 + (e.key === 'ArrowDown' ? 1 : slots - 1)) % slots - 1);
+  } else if (e.key === 'Escape') {
+    e.preventDefault(); box.value = typed; closeMenu();
+  }
+});
+box.addEventListener('blur', closeMenu);
+menu.addEventListener('mousedown', e => e.preventDefault());
+$('#search').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = box.value.trim(), link = found[picked]?.url;
+  closeMenu();
+  if (text) visit(text, link);
 });
 
 $('#note').value = load('note', null) ?? load('tasks', []).filter(t => !t.done).map(t => '- ' + t.text).join('\n');

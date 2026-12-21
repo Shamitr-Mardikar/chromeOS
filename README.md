@@ -5,7 +5,7 @@ A desktop-style new tab page for Chrome, with a matching dark theme.
 ## Features
 
 - **Landscape** – a moon and mountain scene that shifts with the time of day
-- **Search** – uses your default Chrome search engine, or opens a web address directly
+- **Search** – uses your default Chrome search engine, or opens a web address directly, with suggestions as you type
 - **Pinned apps** – one-click links to the sites I use most
 - **Notes** – a scratchpad that saves as you type
 - **Focus timer** – 25 minute focus and 5 minute break timer that keeps running when the tab is closed
@@ -41,7 +41,7 @@ Reload the extension from `chrome://extensions` after changing `manifest.json`.
 
 ## Privacy
 
-Notes, timer state and widget positions are stored in the browser's local storage. Searches go to your default search engine. The only background requests go to `claude.ai`, using your existing sign-in, to read your usage. That endpoint isn't a documented API, so the tracker shows "Usage unavailable" if it changes.
+Notes, timer state and widget positions are stored in the browser's local storage. Searches go to your default search engine. Text typed in the search box is sent to Google for suggestions, without cookies. The only other background requests go to `claude.ai`, using your existing sign-in, to read your usage. That endpoint isn't a documented API, so the tracker shows "Usage unavailable" if it changes.
 
 ## Structure
 

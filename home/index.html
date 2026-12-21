@@ -28,7 +28,8 @@
   <section id="hello">
     <form id="search" role="search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="m13 13 4 4"/></svg>
-      <input id="query" type="text" autocomplete="off" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter address">
+      <input id="query" type="text" autocomplete="off" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter address" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+      <ul id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
     </form>
     <h1>Hi Shamitr</h1>
     <p id="status"></p>
